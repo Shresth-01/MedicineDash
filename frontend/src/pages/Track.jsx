@@ -73,21 +73,24 @@ export default function Track() {
         .trackOrder(order.id)
         .then((data) => {
           if (cancelled) return;
-          
+
           // Stop polling if order is delivered
           if (data.status === "delivered") {
             setTracking(data);
             setTrackError(null);
             setLastSyncedAt(Date.now());
-            setLastKnownStage(data.stages[data.stages.length - 1]?.id || "delivered");
+            setLastKnownStage(
+              data.stages[data.stages.length - 1]?.id || "delivered",
+            );
             if (t) clearInterval(t); // Stop polling
             t = null;
             return;
           }
 
           // Detect stage transition
-          const currentStageId = data.stages.find(s => s.reached)?.id;
-          const stageChanged = lastKnownStage && currentStageId !== lastKnownStage;
+          const currentStageId = data.stages.find((s) => s.reached)?.id;
+          const stageChanged =
+            lastKnownStage && currentStageId !== lastKnownStage;
 
           setTracking(data);
           setTrackError(null);
