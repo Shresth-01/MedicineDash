@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { useOrder } from "../context/OrderContext";
 import { api } from "../lib/api";
 
@@ -12,51 +12,12 @@ const STAGE_ICONS = {
 };
 
 export default function Track() {
-  const { id: urlOrderId } = useParams();
-  const { order: contextOrder } = useOrder();
-  const [fetchedOrder, setFetchedOrder] = useState(null);
+  const { order } = useOrder();
   const [now, setNow] = useState(Date.now());
   const [tracking, setTracking] = useState(null);
   const [trackError, setTrackError] = useState(null);
   const [lastSyncedAt, setLastSyncedAt] = useState(null);
-  const [lastKnownStage, setLastKnownStage] = useState(null);
-  const [pollInterval, setPollInterval] = useState(3000);
 
-  // If URL has an order ID, fetch it from API (for cross-device tracking)
-  useEffect(() => {
-    if (!urlOrderId) return;
-    let cancelled = false;
-    api
-      .getOrder(urlOrderId)
-      .then((data) => !cancelled && setFetchedOrder(data))
-      .catch(() => {
-        /* silently fail, fall back to context */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [urlOrderId]);
-
-  // Use URL-fetched order, or fall back to context order
-  const order = urlOrderId ? fetchedOrder : contextOrder;
-
-  // Show loading shell while fetching order by URL ID
-  if (urlOrderId && !fetchedOrder) {
-    return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
-        <Link to="/" className="text-sm text-brand-dark font-semibold">
-          ← Back to home
-        </Link>
-        <div className="card p-8 mt-4 text-center">
-          <div className="text-5xl animate-pulse">🛵</div>
-          <h2 className="font-bold text-ink mt-3">Loading order…</h2>
-          <p className="text-sm text-slate-500 mt-1">Fetching your order details</p>
-        </div>
-      </div>
-    );
-  }
-
-  // Redirect to home if no order found (either from context or API)
   if (!order) return <Navigate to="/" replace />;
 
   // Smooth 1s ticks (only used for countdown display when online).
@@ -81,8 +42,7 @@ export default function Track() {
     };
   }, []);
 
-  // Poll backend tracking API — smart polling with exponential backoff.
-  // Only poll when order is not delivered. Reduce interval back to 3s on stage transition.
+  // Poll backend tracking API every 3s. Skip while tab is hidden.
   useEffect(() => {
     if (!order?.id) return;
     let cancelled = false;
@@ -92,53 +52,15 @@ export default function Track() {
         .trackOrder(order.id)
         .then((data) => {
           if (cancelled) return;
-
-          // Stop polling if order is delivered
-          if (data.status === "delivered") {
-            setTracking(data);
-            setTrackError(null);
-            setLastSyncedAt(Date.now());
-            setLastKnownStage(
-              data.stages[data.stages.length - 1]?.id || "delivered",
-            );
-            if (t) clearInterval(t); // Stop polling
-            t = null;
-            return;
-          }
-
-          // Detect stage transition
-          const currentStageId = data.stages.find((s) => s.reached)?.id;
-          const stageChanged =
-            lastKnownStage && currentStageId !== lastKnownStage;
-
           setTracking(data);
           setTrackError(null);
           setLastSyncedAt(Date.now());
-
-          // Smart backoff: reset to 3s if stage changed, otherwise back off
-          if (stageChanged) {
-            setLastKnownStage(currentStageId);
-            setPollInterval(3000); // Reset to fast polling on transition
-            if (t) {
-              clearInterval(t);
-              t = setInterval(fetchStatus, 3000); // Reschedule with new interval
-            }
-          } else {
-            // No stage change: increase backoff (3s → 6s → 12s → 30s max)
-            setPollInterval((prev) => Math.min(prev * 2, 30000));
-          }
-
-          // First response: set initial stage
-          if (!lastKnownStage) {
-            setLastKnownStage(currentStageId);
-          }
         })
         .catch((err) => !cancelled && setTrackError(err.message));
-
     const start = () => {
       stop();
       fetchStatus();
-      t = setInterval(fetchStatus, pollInterval);
+      t = setInterval(fetchStatus, 3000);
     };
     const stop = () => {
       if (t) clearInterval(t);
@@ -152,7 +74,7 @@ export default function Track() {
       stop();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [order?.id, pollInterval]);
+  }, [order?.id]);
 
   // Loading shell until first server response (no client-side guessing)
   if (!tracking) {

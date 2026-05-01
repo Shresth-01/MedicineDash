@@ -59,7 +59,7 @@ export default function Header() {
           <div className="flex items-center gap-2 shrink-0">
             {activeOrder && (
               <Link
-                to={`/track/${activeOrder.id}`}
+                to="/track"
                 className="hidden sm:flex items-center gap-1.5 bg-brand text-white rounded-full px-3 py-2 text-xs font-bold hover:bg-brand-dark animate-pulse"
                 title={`Track order ${activeOrder.id}`}
               >
@@ -122,7 +122,7 @@ export default function Header() {
         {/* Mobile: track-order ribbon if order is active */}
         {activeOrder && (
           <Link
-            to={`/track/${activeOrder.id}`}
+            to="/track"
             className="sm:hidden block bg-brand text-white text-center text-xs font-bold py-1.5 hover:bg-brand-dark"
           >
             🛵 Tap to track your order #{activeOrder.id}
