@@ -45,6 +45,7 @@ export default function App() {
                         element={<OrderConfirmed />}
                       />
                       <Route path="/track" element={<Track />} />
+                      <Route path="/track/:id" element={<Track />} />
                       <Route path="/account" element={<Account />} />
                       <Route path="*" element={<Home />} />
                     </Routes>

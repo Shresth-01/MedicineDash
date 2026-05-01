@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { useOrder } from "../context/OrderContext";
 import { api } from "../lib/api";
 
@@ -12,11 +12,33 @@ const STAGE_ICONS = {
 };
 
 export default function Track() {
-  const { order } = useOrder();
+  const { id: urlOrderId } = useParams();
+  const { order: contextOrder } = useOrder();
+  const [fetchedOrder, setFetchedOrder] = useState(null);
   const [now, setNow] = useState(Date.now());
   const [tracking, setTracking] = useState(null);
   const [trackError, setTrackError] = useState(null);
   const [lastSyncedAt, setLastSyncedAt] = useState(null);
+  const [lastKnownStage, setLastKnownStage] = useState(null);
+  const [pollInterval, setPollInterval] = useState(3000);
+
+  // If URL has an order ID, fetch it from API (for cross-device tracking)
+  useEffect(() => {
+    if (!urlOrderId) return;
+    let cancelled = false;
+    api
+      .getOrder(urlOrderId)
+      .then((data) => !cancelled && setFetchedOrder(data))
+      .catch(() => {
+        /* silently fail, fall back to context */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [urlOrderId]);
+
+  // Use URL-fetched order, or fall back to context order
+  const order = urlOrderId ? fetchedOrder : contextOrder;
 
   // Smooth 1s ticks (only used for countdown display when online).
   // Pause when the tab is hidden — saves battery and avoids stale paint.
@@ -40,7 +62,8 @@ export default function Track() {
     };
   }, []);
 
-  // Poll backend tracking API every 3s. Skip while tab is hidden.
+  // Poll backend tracking API — smart polling with exponential backoff.
+  // Only poll when order is not delivered. Reduce interval back to 3s on stage transition.
   useEffect(() => {
     if (!order?.id) return;
     let cancelled = false;
@@ -50,15 +73,50 @@ export default function Track() {
         .trackOrder(order.id)
         .then((data) => {
           if (cancelled) return;
+          
+          // Stop polling if order is delivered
+          if (data.status === "delivered") {
+            setTracking(data);
+            setTrackError(null);
+            setLastSyncedAt(Date.now());
+            setLastKnownStage(data.stages[data.stages.length - 1]?.id || "delivered");
+            if (t) clearInterval(t); // Stop polling
+            t = null;
+            return;
+          }
+
+          // Detect stage transition
+          const currentStageId = data.stages.find(s => s.reached)?.id;
+          const stageChanged = lastKnownStage && currentStageId !== lastKnownStage;
+
           setTracking(data);
           setTrackError(null);
           setLastSyncedAt(Date.now());
+
+          // Smart backoff: reset to 3s if stage changed, otherwise back off
+          if (stageChanged) {
+            setLastKnownStage(currentStageId);
+            setPollInterval(3000); // Reset to fast polling on transition
+            if (t) {
+              clearInterval(t);
+              t = setInterval(fetchStatus, 3000); // Reschedule with new interval
+            }
+          } else {
+            // No stage change: increase backoff (3s → 6s → 12s → 30s max)
+            setPollInterval((prev) => Math.min(prev * 2, 30000));
+          }
+
+          // First response: set initial stage
+          if (!lastKnownStage) {
+            setLastKnownStage(currentStageId);
+          }
         })
         .catch((err) => !cancelled && setTrackError(err.message));
+
     const start = () => {
       stop();
       fetchStatus();
-      t = setInterval(fetchStatus, 3000);
+      t = setInterval(fetchStatus, pollInterval);
     };
     const stop = () => {
       if (t) clearInterval(t);
@@ -72,7 +130,7 @@ export default function Track() {
       stop();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [order?.id]);
+  }, [order?.id, pollInterval]);
 
   if (!order) return <Navigate to="/" replace />;
 

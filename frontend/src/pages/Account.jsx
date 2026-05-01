@@ -310,7 +310,7 @@ function OrderCard({ order, active = false }) {
 
   return (
     <Link
-      to={active ? "/track" : "#"}
+      to={active ? `/track/${order.id}` : "#"}
       onClick={(e) => !active && e.preventDefault()}
       className={`card p-4 sm:p-5 block ${
         active
