@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fever",
+    "name": "Fever & Pain",
+    "icon": "🤒"
+  },
+  {
+    "id": "stomach",
+    "name": "Stomach",
+    "icon": "🤢"
+  },
+  {
+    "id": "firstaid",
+    "name": "First Aid",
+    "icon": "🩹"
+  },
+  {
+    "id": "cough",
+    "name": "Cough & Cold",
+    "icon": "🤧"
+  },
+  {
+    "id": "allergy",
+    "name": "Allergy",
+    "icon": "🌼"
+  },
+  {
+    "id": "baby",
+    "name": "Baby Care",
+    "icon": "👶"
+  }
+]

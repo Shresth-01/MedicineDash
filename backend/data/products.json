@@ -1,0 +1,482 @@
+[
+  {
+    "id": "p1",
+    "name": "Paracetamol 500mg",
+    "brand": "Crocin",
+    "price": 35,
+    "mrp": 40,
+    "category": "fever",
+    "pack": "Strip of 15 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p2",
+    "name": "Ibuprofen 400mg",
+    "brand": "Brufen",
+    "price": 48,
+    "mrp": 55,
+    "category": "fever",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p3",
+    "name": "Paracetamol Syrup (Kids)",
+    "brand": "Calpol",
+    "price": 85,
+    "mrp": 95,
+    "category": "fever",
+    "pack": "60 ml bottle",
+    "emoji": "🍼"
+  },
+  {
+    "id": "p4",
+    "name": "Pain Relief Spray",
+    "brand": "Volini",
+    "price": 175,
+    "mrp": 195,
+    "category": "fever",
+    "pack": "55g spray",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p4a",
+    "name": "Diclofenac Gel",
+    "brand": "Voveran",
+    "price": 130,
+    "mrp": 150,
+    "category": "fever",
+    "pack": "30g tube",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p4b",
+    "name": "Aspirin 75mg",
+    "brand": "Ecosprin",
+    "price": 18,
+    "mrp": 22,
+    "category": "fever",
+    "pack": "Strip of 14 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p4c",
+    "name": "Migraine Relief Tablets",
+    "brand": "Vasograin",
+    "price": 95,
+    "mrp": 110,
+    "category": "fever",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p4d",
+    "name": "Pain Relief Patch",
+    "brand": "Salonpas",
+    "price": 165,
+    "mrp": 185,
+    "category": "fever",
+    "pack": "Pack of 6 patches",
+    "emoji": "🩹"
+  },
+  {
+    "id": "p5",
+    "name": "ORS Powder (Orange)",
+    "brand": "Electral",
+    "price": 22,
+    "mrp": 25,
+    "category": "stomach",
+    "pack": "Pack of 5 sachets",
+    "emoji": "🥤"
+  },
+  {
+    "id": "p6",
+    "name": "Antacid Syrup",
+    "brand": "Digene",
+    "price": 110,
+    "mrp": 125,
+    "category": "stomach",
+    "pack": "200 ml bottle",
+    "emoji": "🧪"
+  },
+  {
+    "id": "p7",
+    "name": "Loperamide 2mg",
+    "brand": "Eldoper",
+    "price": 30,
+    "mrp": 35,
+    "category": "stomach",
+    "pack": "Strip of 10 capsules",
+    "emoji": "💊"
+  },
+  {
+    "id": "p7a",
+    "name": "Antacid Tablets",
+    "brand": "Gelusil",
+    "price": 55,
+    "mrp": 65,
+    "category": "stomach",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p7b",
+    "name": "Probiotic Capsules",
+    "brand": "Enterogermina",
+    "price": 240,
+    "mrp": 275,
+    "category": "stomach",
+    "pack": "Pack of 10 vials",
+    "emoji": "💊"
+  },
+  {
+    "id": "p7c",
+    "name": "Domperidone 10mg",
+    "brand": "Domstal",
+    "price": 42,
+    "mrp": 48,
+    "category": "stomach",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p7d",
+    "name": "Hing Drops",
+    "brand": "Sebamed",
+    "price": 75,
+    "mrp": 85,
+    "category": "stomach",
+    "pack": "30 ml bottle",
+    "emoji": "💧"
+  },
+  {
+    "id": "p7e",
+    "name": "Pudin Hara Capsules",
+    "brand": "Dabur",
+    "price": 60,
+    "mrp": 70,
+    "category": "stomach",
+    "pack": "Strip of 10 capsules",
+    "emoji": "💊"
+  },
+  {
+    "id": "p8",
+    "name": "Bandage Roll",
+    "brand": "Leuko",
+    "price": 65,
+    "mrp": 75,
+    "category": "firstaid",
+    "pack": "5cm x 4m",
+    "emoji": "🩹"
+  },
+  {
+    "id": "p9",
+    "name": "Antiseptic Liquid",
+    "brand": "Dettol",
+    "price": 95,
+    "mrp": 110,
+    "category": "firstaid",
+    "pack": "125 ml bottle",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p10",
+    "name": "Cotton Roll",
+    "brand": "Bella",
+    "price": 45,
+    "mrp": 50,
+    "category": "firstaid",
+    "pack": "100g roll",
+    "emoji": "☁️"
+  },
+  {
+    "id": "p11",
+    "name": "First Aid Tape",
+    "brand": "3M",
+    "price": 80,
+    "mrp": 90,
+    "category": "firstaid",
+    "pack": "1 inch x 5m",
+    "emoji": "🎗️"
+  },
+  {
+    "id": "p11a",
+    "name": "Antiseptic Cream",
+    "brand": "Soframycin",
+    "price": 70,
+    "mrp": 80,
+    "category": "firstaid",
+    "pack": "20g tube",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p11b",
+    "name": "Hydrogen Peroxide",
+    "brand": "Lupin",
+    "price": 40,
+    "mrp": 50,
+    "category": "firstaid",
+    "pack": "100 ml bottle",
+    "emoji": "🧪"
+  },
+  {
+    "id": "p11c",
+    "name": "Burnol Cream",
+    "brand": "Burnol",
+    "price": 85,
+    "mrp": 95,
+    "category": "firstaid",
+    "pack": "20g tube",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p11d",
+    "name": "Adhesive Bandages",
+    "brand": "Band-Aid",
+    "price": 60,
+    "mrp": 70,
+    "category": "firstaid",
+    "pack": "Pack of 20",
+    "emoji": "🩹"
+  },
+  {
+    "id": "p11e",
+    "name": "Crepe Bandage",
+    "brand": "Smart",
+    "price": 110,
+    "mrp": 125,
+    "category": "firstaid",
+    "pack": "8cm x 4m",
+    "emoji": "🎗️"
+  },
+  {
+    "id": "p12",
+    "name": "Cough Syrup",
+    "brand": "Benadryl",
+    "price": 130,
+    "mrp": 145,
+    "category": "cough",
+    "pack": "100 ml bottle",
+    "emoji": "🧪"
+  },
+  {
+    "id": "p13",
+    "name": "Cold Relief Tablets",
+    "brand": "Sinarest",
+    "price": 60,
+    "mrp": 70,
+    "category": "cough",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p14",
+    "name": "Vapor Rub",
+    "brand": "Vicks",
+    "price": 120,
+    "mrp": 135,
+    "category": "cough",
+    "pack": "25g jar",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p14a",
+    "name": "Throat Lozenges",
+    "brand": "Strepsils",
+    "price": 55,
+    "mrp": 65,
+    "category": "cough",
+    "pack": "Pack of 16",
+    "emoji": "🍬"
+  },
+  {
+    "id": "p14b",
+    "name": "Dry Cough Syrup",
+    "brand": "Ascoril",
+    "price": 145,
+    "mrp": 160,
+    "category": "cough",
+    "pack": "100 ml bottle",
+    "emoji": "🧪"
+  },
+  {
+    "id": "p14c",
+    "name": "Steam Inhaler Capsules",
+    "brand": "Karvol Plus",
+    "price": 90,
+    "mrp": 105,
+    "category": "cough",
+    "pack": "Pack of 10 capsules",
+    "emoji": "💊"
+  },
+  {
+    "id": "p14d",
+    "name": "Decongestant Nasal Drops",
+    "brand": "Otrivin",
+    "price": 95,
+    "mrp": 110,
+    "category": "cough",
+    "pack": "10 ml bottle",
+    "emoji": "💧"
+  },
+  {
+    "id": "p14e",
+    "name": "Honey Cough Syrup",
+    "brand": "Honitus",
+    "price": 110,
+    "mrp": 125,
+    "category": "cough",
+    "pack": "100 ml bottle",
+    "emoji": "🍯"
+  },
+  {
+    "id": "p15",
+    "name": "Cetirizine 10mg",
+    "brand": "Cetzine",
+    "price": 28,
+    "mrp": 32,
+    "category": "allergy",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p16",
+    "name": "Anti-allergy Eye Drops",
+    "brand": "Patanol",
+    "price": 165,
+    "mrp": 180,
+    "category": "allergy",
+    "pack": "5 ml bottle",
+    "emoji": "👁️"
+  },
+  {
+    "id": "p16a",
+    "name": "Levocetirizine 5mg",
+    "brand": "Levocet",
+    "price": 35,
+    "mrp": 42,
+    "category": "allergy",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p16b",
+    "name": "Calamine Lotion",
+    "brand": "Caladryl",
+    "price": 95,
+    "mrp": 110,
+    "category": "allergy",
+    "pack": "100 ml bottle",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p16c",
+    "name": "Anti-itch Cream",
+    "brand": "Dermicool",
+    "price": 80,
+    "mrp": 90,
+    "category": "allergy",
+    "pack": "30g tube",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p16d",
+    "name": "Loratadine 10mg",
+    "brand": "Lorinol",
+    "price": 45,
+    "mrp": 55,
+    "category": "allergy",
+    "pack": "Strip of 10 tablets",
+    "emoji": "💊"
+  },
+  {
+    "id": "p16e",
+    "name": "Allergy Nasal Spray",
+    "brand": "Nasonex",
+    "price": 320,
+    "mrp": 360,
+    "category": "allergy",
+    "pack": "10 ml bottle",
+    "emoji": "💧"
+  },
+  {
+    "id": "p17",
+    "name": "Baby Diaper Rash Cream",
+    "brand": "Himalaya",
+    "price": 145,
+    "mrp": 160,
+    "category": "baby",
+    "pack": "50g tube",
+    "emoji": "🍼"
+  },
+  {
+    "id": "p18",
+    "name": "Infant Saline Drops",
+    "brand": "Nasivion",
+    "price": 95,
+    "mrp": 110,
+    "category": "baby",
+    "pack": "10 ml bottle",
+    "emoji": "💧"
+  },
+  {
+    "id": "p18a",
+    "name": "Baby Gripe Water",
+    "brand": "Woodward's",
+    "price": 65,
+    "mrp": 75,
+    "category": "baby",
+    "pack": "130 ml bottle",
+    "emoji": "🍼"
+  },
+  {
+    "id": "p18b",
+    "name": "Baby Thermometer",
+    "brand": "Omron",
+    "price": 425,
+    "mrp": 475,
+    "category": "baby",
+    "pack": "Digital, 1 unit",
+    "emoji": "🌡️"
+  },
+  {
+    "id": "p18c",
+    "name": "Baby Oral Drops",
+    "brand": "Calpol",
+    "price": 75,
+    "mrp": 85,
+    "category": "baby",
+    "pack": "15 ml bottle",
+    "emoji": "💧"
+  },
+  {
+    "id": "p18d",
+    "name": "Baby Powder",
+    "brand": "Johnson's",
+    "price": 125,
+    "mrp": 140,
+    "category": "baby",
+    "pack": "200g bottle",
+    "emoji": "🧴"
+  },
+  {
+    "id": "p18e",
+    "name": "Baby Wipes",
+    "brand": "Pampers",
+    "price": 199,
+    "mrp": 230,
+    "category": "baby",
+    "pack": "Pack of 72 wipes",
+    "emoji": "🧻"
+  },
+  {
+    "id": "p18f",
+    "name": "ORS for Babies",
+    "brand": "Pedialyte",
+    "price": 110,
+    "mrp": 125,
+    "category": "baby",
+    "pack": "200 ml bottle",
+    "emoji": "🥤"
+  }
+]
