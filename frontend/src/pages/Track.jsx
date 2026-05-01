@@ -40,6 +40,25 @@ export default function Track() {
   // Use URL-fetched order, or fall back to context order
   const order = urlOrderId ? fetchedOrder : contextOrder;
 
+  // Show loading shell while fetching order by URL ID
+  if (urlOrderId && !fetchedOrder) {
+    return (
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+        <Link to="/" className="text-sm text-brand-dark font-semibold">
+          ← Back to home
+        </Link>
+        <div className="card p-8 mt-4 text-center">
+          <div className="text-5xl animate-pulse">🛵</div>
+          <h2 className="font-bold text-ink mt-3">Loading order…</h2>
+          <p className="text-sm text-slate-500 mt-1">Fetching your order details</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Redirect to home if no order found (either from context or API)
+  if (!order) return <Navigate to="/" replace />;
+
   // Smooth 1s ticks (only used for countdown display when online).
   // Pause when the tab is hidden — saves battery and avoids stale paint.
   useEffect(() => {
@@ -134,8 +153,6 @@ export default function Track() {
       document.removeEventListener("visibilitychange", onVis);
     };
   }, [order?.id, pollInterval]);
-
-  if (!order) return <Navigate to="/" replace />;
 
   // Loading shell until first server response (no client-side guessing)
   if (!tracking) {
@@ -332,7 +349,7 @@ export default function Track() {
             </ol>
           </section>
 
-          {/* Rider card — comes from API */}
+          {/* Rider card — comes from API or dummy data */}
           {rider && (
             <section className="card p-4 sm:p-5 flex items-center gap-4 animate-[slideDown_.3s_ease-out]">
               <div className="w-14 h-14 rounded-full bg-brand-light flex items-center justify-center text-2xl shrink-0">
@@ -340,7 +357,7 @@ export default function Track() {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="text-xs text-slate-500 font-semibold uppercase">
-                  Your rider
+                  Your delivery agent
                 </div>
                 <div className="font-bold text-ink">
                   {rider.name}{" "}
@@ -351,10 +368,10 @@ export default function Track() {
                 <div className="text-xs text-slate-500">{rider.vehicle}</div>
               </div>
               <a
-                href={`tel:${rider.phone.replace(/\s/g, "")}`}
+                href="tel:5555-222-9999"
                 className="bg-brand text-white rounded-xl px-3 py-2 text-sm font-semibold hover:bg-brand-dark"
               >
-                📞 Call
+                📞 5555-222-9999
               </a>
             </section>
           )}
